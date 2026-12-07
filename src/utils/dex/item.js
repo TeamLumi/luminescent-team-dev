@@ -88,11 +88,11 @@ function getFixedShops(zoneId, mode=GAMEDATA2) {
   if (!zoneCode) {
     return null;
   }
-  const lookup = zoneCode.slice(0, 3).toLowerCase();
+  const lookup = zoneCode.slice(0, zoneCode.toLowerCase().startsWith("r") ? 4 : 3).toLowerCase();
   const groupedData = {};
 
   Object.keys(modeFixedShop).forEach(key => {
-    const prefix = key.slice(0, 3);
+    const prefix = key.slice(0, key.toLowerCase().startsWith("r") ? 4 : 3);
     
     if (!groupedData[prefix]) {
       groupedData[prefix] = {};
