@@ -50,7 +50,7 @@ const ItemTable = ({ itemList, selectedItem, showQuantity = false, showLocation 
                   <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                     Location
                     <Link
-                      to="https://www.nexusmods.com/pokemonbdsp/mods/54"
+                      to="/docs/coordinates-mod"
                       aria-label="Download the 'Coordinates Item Only' on Nexus Mods"
                       title="Download the 'Coordinates Item Only' on Nexus Mods"
                       target="_blank"
