@@ -55,7 +55,7 @@ export const TrainerDropdown = ({ trainer, setTrainer, trainerList, smallest }) 
       <Autocomplete
         id="trainer-input"
         options={[defaultTrainer, ...trainerList]}
-        getOptionLabel={(option) => option.team_name}
+        getOptionLabel={(option) => `${option.team_name} (${option.trainerId ?? option.trainer_id})`}
         defaultValue={defaultTrainer}
         value={trainer}
         onChange={(e, value) => setTrainer(value)}
@@ -117,7 +117,7 @@ const MonDetails = ({smallest, pokemon, pokemonInfo}) => {
         height="64px"
       />
       <Typography sx={{ ...responsiveFontSize }}>
-        {`${getPokemonName(pokemon.id)} Lv. ${pokemon.level}`}
+        {`${getPokemonName(pokemon.id, GAMEDATA3)} Lv. ${pokemon.level}`}
       </Typography>
       <Box display={"flex"}>
         <Box
@@ -190,7 +190,7 @@ const MoveList = ({smallest, pokemon}) => {
       }}
     >
       {pokemon.moves.map((move, index) => {
-        const moveInfo = getMoveProperties(move);
+        const moveInfo = getMoveProperties(move, GAMEDATA3);
         let moveName = moveInfo.name;
         let moveType = moveInfo.type;
         if (moveName === HIDDEN_POWER_NAME) {

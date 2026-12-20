@@ -1,6 +1,7 @@
 {
   "name": "luminescent-team",
   "version": "0.0.0",
+  "homepage": "https://teamlumi.github.io/luminescent-team-dev/",
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
@@ -8,6 +9,7 @@
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
+    "deploy:manually": "gh-pages -d build",
     "clear": "docusaurus clear",
     "serve": "docusaurus serve",
     "test": "jest --coverage --verbose",
@@ -37,6 +39,7 @@
     "dotenv": "^16.0.3",
     "fast-xml-parser": "^4.2.2",
     "fuse.js": "^6.6.2",
+    "gh-pages": "^6.3.0",
     "prism-react-renderer": "^2.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.2.0",

@@ -119,7 +119,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
     const trainerId = params.get('trainerId');
 
     if (trainerId) {
-      const zoneId = getZoneIdFromTrainerId(trainerId);
+      const zoneId = getZoneIdFromTrainerId(trainerId, GAMEDATA3);
       if (zoneId) {
         const location = getLocationCoordsFromZoneId(zoneId);
         if (location) {
@@ -127,7 +127,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
         }
         handleSetLocationZoneId(zoneId);
 
-        const trainers = getTrainersFromZoneId(zoneId);
+        const trainers = getTrainersFromZoneId(zoneId, GAMEDATA3);
         const trainer = trainers.find(t => t.trainerId === parseInt(trainerId));
         if (trainer) {
           setSelectedTrainer(trainer);
@@ -144,7 +144,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
   }, [encOptions]);
 
   useEffect(() => {
-    setEncounterLocations(getMapperRoutesFromPokemonId(selectedPokemon?.id));
+    setEncounterLocations(getMapperRoutesFromPokemonId(selectedPokemon?.id, GAMEDATA3));
   }, [selectedPokemon]);
 
   // Clear SearchBar trainer selection when location or selected trainer changes
@@ -163,7 +163,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
     setShowTrainerModal(false);
   };
 
-  const allTrainers = React.useMemo(() => getAllTrainers(GAMEDATA2), []);
+  const allTrainers = React.useMemo(() => getAllTrainers(GAMEDATA3), []);
 
   const handleTrainerSelect = (trainer) => {
     skipSearchClear.current = true;
@@ -175,7 +175,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
         setSelectedZone(location.name);
       }
       handleSetLocationZoneId(zoneId);
-      const fullTrainer = getFullTrainerById(trainer.trainerId);
+      const fullTrainer = getFullTrainerById(trainer.trainerId, GAMEDATA3);
       setSelectedTrainer(fullTrainer || trainer);
       setShowTrainerModal(true);
       setSelectedTab(1);
@@ -288,7 +288,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
   };
 
   const setAllEncounters = (zoneId) => {
-    const areaEncounters = getAreaEncounters(zoneId);
+    const areaEncounters = getAreaEncounters(zoneId, GAMEDATA3);
     if (!areaEncounters) {
       return {
         GroundEnc: [],
@@ -372,10 +372,10 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
     if (location) {
       setSelectedLocation(location.zoneId);
       locationId.current = location.zoneId;
-      setTrainerList(getTrainersFromZoneId(location.zoneId) || []);
+      setTrainerList(getTrainersFromZoneId(location.zoneId, GAMEDATA3) || []);
       setEncounterList(setAllEncounters(location.zoneId) || []);
       setSelectedZone(location.name);
-      setItemsList(getLocationItems(location.zoneId));
+      setItemsList(getLocationItems(location.zoneId, GAMEDATA3));
       setShopItems(getAllShopItems(location.zoneId, GAMEDATA3))
     } else {
       setSelectedLocation(null);
@@ -448,7 +448,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
           handleOptionChange={handleOptionChange}
           encounterList={encounterList}
           pokemonName={pokemonName}
-          pokemonList={pokemonList}
+          pokemonList={pokemonList3}
           trainerList={trainerList}
           selectedTrainer={selectedTrainer}
           setSelectedTrainer={setSelectedTrainer}
@@ -463,7 +463,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
       </div>
       <SearchBar
         canvasDimensions={canvasDimensions}
-        pokemonList={pokemonList}
+        pokemonList={pokemonList3}
         debouncedText={pokemonName}
         handleDebouncedTextChange={handlePokemonNameChange}
         locationName={selectedZone}
@@ -483,7 +483,7 @@ export const Mapper = ({ pokemonList3, pokemonList, pokemonListV }) => {
       <TrainersModal
         showModal={showTrainerModal}
         onHide={closeTrainerModal}
-        pokemonList={pokemonList}
+        pokemonList={pokemonList3}
         selectedTrainer={selectedTrainer}
       />
       <SettingsModal
