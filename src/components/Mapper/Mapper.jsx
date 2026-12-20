@@ -47,7 +47,7 @@ import {
 import TrainersModal from './Trainers/TrainersModal';
 import { GAMEDATA2, GAMEDATA3 } from '../../../__gamedata';
 import { Location } from './Location';
-import mapperImage from "../../../static/img/new_small_mapper.png";
+import mapperImage from "../../../static/img/WebMap_V4.png";
 
 const canvasDimensions = {
   width: 1280,
