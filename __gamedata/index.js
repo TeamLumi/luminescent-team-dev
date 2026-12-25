@@ -140,10 +140,12 @@ const itemInfo3 = require('./gamedata3.0/english_ss_iteminfo.json');
 //Custom files
 const moveEnum3 = require('./gamedata3.0/moveEnum.json');
 const smogonMoves3 = require('./gamedata3.0/smogonMoves.json');
-const tutorMoves3 = require('./gamedata3.0/tutorMoves.json');
 const ItemMap3 = require('./gamedata3.0/item_map.json');
 const FixedShop3 = require('./gamedata3.0/fixed_shop.json');
+
+// ExtraData Files
 const TMLearnset3 = require('./gamedata3.0/TMLearnset_consolidated.json');
+const tutorMoves3 = require('./gamedata3.0/MoveTutorLearnsets_consolidated.json');
 
 /*************************** Gamedata Exports ***************************/
 /**                                                                    **/
